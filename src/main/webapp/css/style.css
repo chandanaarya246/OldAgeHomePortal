@@ -1,0 +1,326 @@
+/* Common Stylesheet - Old Age Home Portal */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f7f9f8;
+    color: #263832;
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
+}
+
+/* Header */
+header {
+    background: #256d5b;
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+
+.logo {
+    color: white;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+/* Navigation */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+nav ul, .nav-links {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+nav a, .nav-links a {
+    color: white;
+    text-decoration: none;
+    padding: 10px;
+    border-radius: 5px;
+}
+
+nav a:hover, nav a.active {
+    background: #194d40;
+}
+
+/* Homepage */
+.hero {
+    background: #e8f5ef;
+    text-align: center;
+    padding: 80px 20px;
+}
+
+.hero h1 {
+    font-size: 40px;
+    color: #194d40;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 18px;
+    margin-bottom: 25px;
+}
+
+.hero-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+/* Buttons */
+.btn, button, input[type="submit"] {
+    display: inline-block;
+    background: #256d5b;
+    color: white;
+    padding: 12px 25px;
+    border: 2px solid #256d5b;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.btn:hover, button:hover {
+    background: #194d40;
+}
+
+.btn-secondary {
+    background: white;
+    color: #256d5b;
+}
+
+.btn-secondary:hover {
+    color: white;
+}
+
+/* Sections */
+section {
+    padding: 40px 20px;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+h2, .section-title {
+    text-align: center;
+    color: #194d40;
+    margin-bottom: 20px;
+}
+
+.about, .page-header {
+    text-align: center;
+    padding: 40px 20px;
+}
+
+/* Cards */
+.cards,
+.card-container,
+.features-container,
+.feature-container,
+.feature-grid,
+.feature-cards,
+.homes-container,
+.homes-grid {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit, minmax(min(100%, 250px), 1fr)
+    );
+    gap: 20px;
+    margin: 25px auto;
+}
+
+.card, .feature-card, .home-card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px #00000015;
+    transition: transform 0.3s;
+}
+
+.card:hover,
+.feature-card:hover,
+.home-card:hover {
+    transform: translateY(-5px);
+}
+
+.card h3,
+.feature-card h3,
+.home-card h3 {
+    color: #256d5b;
+    margin-bottom: 12px;
+}
+
+.home-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.home-card p {
+    margin: 10px 0;
+}
+
+/* Registration and Booking Forms */
+.form-container,
+.register-container,
+.registration-container,
+.visit-container,
+.booking-container {
+    width: 90%;
+    max-width: 600px;
+    margin: 40px auto;
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px #00000015;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+form input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]),
+form select,
+form textarea {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border: 1px solid #cccccc;
+    border-radius: 6px;
+    font-size: 15px;
+    font-family: inherit;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: 2px solid #256d5b;
+}
+
+textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+form button,
+form input[type="submit"] {
+    width: 100%;
+}
+
+.error-message, .required {
+    color: #dc2626;
+}
+
+.success-message {
+    color: #194d40;
+    background: #e8f5ef;
+    padding: 12px;
+    border-radius: 6px;
+}
+
+/* Availability */
+.availability {
+    background: #e8f5ef;
+    color: #194d40;
+    padding: 5px 12px;
+    border-radius: 20px;
+    display: inline-block;
+}
+
+/* Call to Action */
+.cta {
+    background: #256d5b;
+    color: white;
+    text-align: center;
+}
+
+.cta h2 {
+    color: white;
+}
+
+.cta .btn {
+    background: white;
+    color: #256d5b;
+    margin-top: 15px;
+}
+
+/* Footer */
+footer {
+    background: #194d40;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: auto;
+}
+
+/* Mobile Responsive Design */
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+    }
+
+    nav ul, .nav-links {
+        gap: 10px;
+    }
+
+    .hero h1 {
+        font-size: 28px;
+    }
+
+    .hero {
+        padding: 50px 15px;
+    }
+
+    .form-container,
+    .register-container,
+    .registration-container,
+    .visit-container,
+    .booking-container {
+        padding: 20px;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+    }
+}
+
+/* End of CSS */
+
+@media (max-width: 768px) {
+    nav a {
+        display: inline-block;
+        white-space: nowrap;
+        margin: 5px;
+        font-size: 14px;
+    }
+}
