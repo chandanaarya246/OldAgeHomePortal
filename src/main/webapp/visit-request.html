@@ -1,0 +1,55 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Volunteer Visit Request</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header>
+    <h1>Old-Age Home Volunteer Portal</h1>
+    <p>Plan your visit and spread happiness</p>
+</header>
+
+<nav>
+    <a href="homes">Available Homes</a>
+    <a href="myRequests">My Requests</a>
+</nav>
+
+<div class="container">
+
+    <h2>Submit a Visit Request</h2>
+    <p>Fill in the details below to request a volunteer visit.</p>
+
+    <form action="submitRequest" method="post">
+
+        <label>Old-Age Home ID</label>
+        <input type="number" name="homeId"
+               placeholder="Enter home ID" min="1" required>
+
+        <label>Visit Date</label>
+        <input type="date" name="visitDate" required>
+
+        <label>Visit Time</label>
+        <input type="time" name="visitTime" required>
+
+        <label>Activity</label>
+        <textarea name="activity" rows="4"
+                  placeholder="Describe the activity you plan to do"
+                  required></textarea>
+
+        <button type="submit">Submit Request</button>
+
+    </form>
+
+</div>
+
+<footer>
+    <p>Old-Age Home Volunteer Coordination Portal</p>
+</footer>
+
+</body>
+</html>
