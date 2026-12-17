@@ -1,3 +1,4 @@
+
 * {
     margin: 0;
     padding: 0;
@@ -183,15 +184,16 @@ td {
 
 .actions {
     display: flex;
-    gap: 7px;
+    gap: 10px;
+    margin-top: 12px;
 }
 
 .btn {
     border: none;
-    padding: 8px 11px;
+    padding: 9px 15px;
     border-radius: 5px;
     cursor: pointer;
-    font-size: 12px;
+    font-size: 13px;
 }
 
 .approve-btn {
@@ -233,6 +235,31 @@ td {
     padding: 30px;
 }
 
+/* Corrected visit request card text */
+.request-section .stat-card {
+    margin-bottom: 20px;
+    padding: 22px;
+}
+
+.request-section .stat-card h3 {
+    font-size: 15px;
+    margin-bottom: 14px;
+    color: #718096;
+}
+
+.request-section .stat-card p {
+    font-size: 15px;
+    font-weight: normal;
+    color: #334e68;
+    margin: 9px 0;
+    line-height: 1.5;
+}
+
+.request-section .stat-card strong {
+    font-weight: bold;
+    color: #173b57;
+}
+
 footer {
     text-align: center;
     padding: 22px;
@@ -261,5 +288,9 @@ footer {
 
     .request-section {
         padding: 15px;
+    }
+
+    .dashboard {
+        width: 94%;
     }
 }

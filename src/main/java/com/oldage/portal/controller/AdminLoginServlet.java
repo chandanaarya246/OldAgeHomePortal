@@ -1,3 +1,4 @@
+
 package com.oldage.portal.controller;
 
 import jakarta.servlet.ServletException;
@@ -20,8 +21,13 @@ public class AdminLoginServlet extends HttpServlet {
         String username = request.getParameter("username");
         String password = request.getParameter("password");
 
-        if ("admin".equals(username) &&
-            "Admin@123".equals(password)) {
+        String adminUsername = System.getenv("ADMIN_USERNAME");
+        String adminPassword = System.getenv("ADMIN_PASSWORD");
+
+        if (adminUsername != null &&
+            adminPassword != null &&
+            adminUsername.equals(username) &&
+            adminPassword.equals(password)) {
 
             HttpSession session = request.getSession();
             session.setAttribute("admin", true);

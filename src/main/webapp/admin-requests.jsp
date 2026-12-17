@@ -3,84 +3,96 @@
 <%@ page import="com.oldage.portal.model.VisitRequest" %>
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin Dashboard</title>
-    <link rel="stylesheet" href="css/style.css">
+    <title>Admin Dashboard - ElderCare Connect</title>
+    <link rel="stylesheet" href="css/admin.css">
 </head>
 <body>
 
-<header>
-    <h1>Old-Age Home Volunteer Portal</h1>
-    <p>Administrator Dashboard</p>
+<header class="navbar">
+    <div class="logo">ElderCare Connect</div>
+    <div class="admin-info">
+        <span>Admin Dashboard</span>
+        <a href="adminLogout">Logout</a>
+    </div>
 </header>
 
-<nav>
-    <a href="adminRequests">Dashboard</a>
-    <a href="adminLogout">Logout</a>
-</nav>
+<main class="dashboard">
 
-<div class="container">
+    <section class="welcome-section">
+        <h1>Manage Visit Requests</h1>
+        <p>Review volunteer requests and update their status.</p>
+    </section>
 
-    <h2>Manage Visit Requests</h2>
-    <p>Review volunteer requests and update their status.</p>
+    <section class="request-section">
 
-    <%
-        List<VisitRequest> requests =
-            (List<VisitRequest>) request.getAttribute("requests");
+        <div class="section-header">
+            <h2>Visit Requests</h2>
+            <p>Approve or reject volunteer visit requests.</p>
+        </div>
 
-        if (requests != null && !requests.isEmpty()) {
-            for (VisitRequest r : requests) {
-    %>
+        <%
+            List<VisitRequest> requests =
+                (List<VisitRequest>) request.getAttribute("requests");
 
-    <div class="card">
+            if (requests != null && !requests.isEmpty()) {
+                for (VisitRequest r : requests) {
+        %>
 
-        <h3>Request ID: <%= r.getRequestId() %></h3>
+        <div class="stat-card" style="margin-bottom: 20px;">
 
-        <p><strong>Volunteer ID:</strong> <%= r.getVolunteerId() %></p>
-        <p><strong>Home ID:</strong> <%= r.getHomeId() %></p>
-        <p><strong>Visit Date:</strong> <%= r.getVisitDate() %></p>
-        <p><strong>Visit Time:</strong> <%= r.getVisitTime() %></p>
-        <p><strong>Activity:</strong> <%= r.getActivity() %></p>
+            <h3>Request ID: <%= r.getRequestId() %></h3>
 
-        <p>
-            <strong>Status:</strong>
-            <span class="success"><%= r.getStatus() %></span>
-        </p>
+            <p>Volunteer ID: <%= r.getVolunteerId() %></p>
+            <p>Home ID: <%= r.getHomeId() %></p>
+            <p>Visit Date: <%= r.getVisitDate() %></p>
+            <p>Visit Time: <%= r.getVisitTime() %></p>
+            <p>Activity: <%= r.getActivity() %></p>
 
-        <% if ("Pending".equals(r.getStatus())) { %>
+            <p>
+                Status:
+                <strong><%= r.getStatus() %></strong>
+            </p>
 
-        <form action="adminRequests" method="post">
+            <% if ("Pending".equals(r.getStatus())) { %>
 
-            <input type="hidden" name="requestId"
-                   value="<%= r.getRequestId() %>">
+            <form action="adminRequests" method="post" class="actions">
 
-            <button type="submit" name="status"
-                    value="Approved">Approve</button>
+                <input type="hidden" name="requestId"
+                       value="<%= r.getRequestId() %>">
 
-            <button type="submit" name="status"
-                    value="Rejected">Reject</button>
+                <button type="submit" name="status"
+                        value="Approved" class="btn approve-btn">
+                    Approve
+                </button>
 
-        </form>
+                <button type="submit" name="status"
+                        value="Rejected" class="btn reject-btn">
+                    Reject
+                </button>
 
-        <% } %>
+            </form>
 
-    </div>
+            <% } %>
 
-    <%
+        </div>
+
+        <%
+                }
+            } else {
+        %>
+
+        <p class="empty-message">No visit requests found.</p>
+
+        <%
             }
-        } else {
-    %>
+        %>
 
-    <p>No visit requests found.</p>
-
-    <%
-        }
-    %>
-
-</div>
+    </section>
+</main>
 
 <footer>
     <p>Old-Age Home Volunteer Coordination Portal</p>
