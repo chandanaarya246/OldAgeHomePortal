@@ -324,3 +324,61 @@ footer {
         font-size: 14px;
     }
 }
+/* Volunteer Dashboard Fix */
+
+main.container {
+    color: #263832;
+}
+
+main.container .card {
+    background-color: #ffffff;
+    color: #263832;
+}
+
+main.container .card h3 {
+    color: #256d5b;
+}
+
+main.container .card p {
+    color: #263832;
+}
+
+main.container .card a {
+    color: #ffffff;
+    text-decoration: none;
+}
+
+main.container .card button {
+    background-color: #256d5b;
+    color: #ffffff;
+    border: 2px solid #256d5b;
+}
+
+main.container .card button:hover {
+    background-color: #194d40;
+}
+/* Volunteer Dashboard Navigation Fix */
+
+body > nav {
+    background-color: #194d40;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+body > nav a {
+    color: #ffffff !important;
+    background-color: transparent;
+    text-decoration: none;
+    padding: 10px 14px;
+    border-radius: 6px;
+    font-weight: 600;
+}
+
+body > nav a:hover {
+    background-color: #256d5b;
+    color: #ffffff !important;
+}

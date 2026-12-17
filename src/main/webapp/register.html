@@ -4,60 +4,72 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Volunteer Registration</title>
+    <title>ElderCare Connect - Register</title>
     <link rel="stylesheet" href="css/style.css">
+    <script src="js/script.js" defer></script>
 </head>
 <body>
 
-<header>
-    <h1>ElderCare Connect</h1>
-    <nav>
-        <a href="index.html">Home</a>
-        <a href="homes.html">Old Age Homes</a>
-        <a href="register.html">Register</a>
-        <a href="visit.html">Book a Visit</a>
-    </nav>
-</header>
+    <header class="navbar">
+        <div class="logo">ElderCare Connect</div>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="login.html">Login</a>
+        </nav>
+    </header>
 
-<main>
-    <section class="form-container">
-        <h2>Volunteer Registration</h2>
-        <p>Join us and make a difference in someone's life.</p>
+    <main>
+        <form class="form-container"
+              action="register"
+              method="post"
+              data-validate="registration">
 
-        <form action="register" method="post">
+            <h2>Volunteer Registration</h2>
 
-            <label for="name">Full Name</label>
-            <input type="text" id="name" name="name" required>
+            <input type="text"
+                   name="name"
+                   placeholder="Full Name"
+                   required>
 
-            <label for="email">Email Address</label>
-            <input type="email" id="email" name="email" required>
+            <input type="email"
+                   name="email"
+                   placeholder="Email Address"
+                   required>
 
-            <label for="phone">Phone Number</label>
-            <input type="tel" id="phone" name="phone"
-                   pattern="[0-9]{10}" required>
+            <input type="tel"
+                   name="phone"
+                   placeholder="Phone Number"
+                   required>
 
-            <label for="password">Password</label>
-            <input type="password" id="password" name="password"
-                   minlength="8" required>
+            <input type="password"
+                   name="password"
+                   placeholder="Password"
+                   required>
 
-            <label for="skills">Area of Interest</label>
-            <select id="skills" name="skills" required>
-                <option value="">Select Interest</option>
+            <input type="password"
+                   name="confirmPassword"
+                   placeholder="Confirm Password"
+                   required>
+
+            <select name="skills" required>
+                <option value="">Select Your Interest</option>
                 <option value="Teaching">Teaching</option>
                 <option value="Healthcare">Healthcare</option>
                 <option value="Entertainment">Entertainment</option>
                 <option value="Companionship">Companionship</option>
+                <option value="General Volunteering">General Volunteering</option>
             </select>
+
+            <p class="form-message"></p>
 
             <button type="submit">Register Now</button>
 
         </form>
-    </section>
-</main>
+    </main>
 
-<footer>
-    <p>&copy; 2026 ElderCare Connect</p>
-</footer>
+    <footer>
+        <p>© 2026 ElderCare Connect</p>
+    </footer>
 
 </body>
 </html>

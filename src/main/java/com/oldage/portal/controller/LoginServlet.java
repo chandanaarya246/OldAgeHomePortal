@@ -33,22 +33,50 @@ public class LoginServlet extends HttpServlet {
         String email = request.getParameter("email");
         String password = request.getParameter("password");
 
-        Volunteer volunteer =
-                volunteerDAO.loginVolunteer(email, password);
-
-        if (volunteer != null) {
-
-            HttpSession session = request.getSession();
-            session.setAttribute("volunteer", volunteer);
+        if (email == null || email.isBlank()
+                || password == null || password.isBlank()) {
 
             response.sendRedirect(
-                request.getContextPath() + "/volunteer-dashboard.jsp"
+                request.getContextPath() + "/login.html?error=empty"
             );
+            return;
+        }
 
-        } else {
+        try {
+            Volunteer volunteer =
+                volunteerDAO.loginVolunteer(email.trim(), password);
 
-            response.sendRedirect(
-                request.getContextPath() + "/login.html?error=invalid"
+            if (volunteer != null) {
+
+                HttpSession oldSession = request.getSession(false);
+
+                if (oldSession != null) {
+                    oldSession.invalidate();
+                }
+
+                HttpSession session = request.getSession(true);
+
+                session.setAttribute("volunteer", volunteer);
+                session.setMaxInactiveInterval(30 * 60);
+
+                response.sendRedirect(
+                    request.getContextPath()
+                    + "/volunteer-dashboard.jsp"
+                );
+
+            } else {
+                response.sendRedirect(
+                    request.getContextPath() + "/login.html?error=invalid"
+                );
+            }
+
+        } catch (Exception e) {
+
+            getServletContext().log("Volunteer login error", e);
+
+            response.sendError(
+                HttpServletResponse.SC_INTERNAL_SERVER_ERROR,
+                "Unable to process login."
             );
         }
     }
