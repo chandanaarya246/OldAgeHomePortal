@@ -36,24 +36,20 @@ public class LoginServlet extends HttpServlet {
         Volunteer volunteer =
                 volunteerDAO.loginVolunteer(email, password);
 
-        response.setContentType("text/html;charset=UTF-8");
-
         if (volunteer != null) {
 
             HttpSession session = request.getSession();
             session.setAttribute("volunteer", volunteer);
 
-            response.getWriter().println(
-                "<h2>Login successful! Welcome, "
-                + volunteer.getName() + "</h2>"
+            response.sendRedirect(
+                request.getContextPath() + "/volunteer-dashboard.jsp"
             );
 
         } else {
 
-            response.getWriter().println(
-                "<h2>Invalid email or password.</h2>"
+            response.sendRedirect(
+                request.getContextPath() + "/login.html?error=invalid"
             );
         }
     }
 }
-
