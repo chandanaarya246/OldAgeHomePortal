@@ -4,21 +4,26 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>ElderCare Connect - Register</title>
+
     <link rel="stylesheet" href="css/style.css">
     <script src="js/script.js" defer></script>
 </head>
 <body>
 
-    <header class="navbar">
-        <div class="logo">ElderCare Connect</div>
-        <nav>
-            <a href="index.html">Home</a>
-            <a href="login.html">Login</a>
-        </nav>
-    </header>
+<header class="navbar">
+    <div class="logo">ElderCare Connect</div>
 
-    <main>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="homes">Old-Age Homes</a>
+        <a href="login.html">Login</a>
+    </nav>
+</header>
+
+<main>
+    <section>
         <form class="form-container"
               action="register"
               method="post"
@@ -26,33 +31,60 @@
 
             <h2>Volunteer Registration</h2>
 
-            <input type="text"
-                   name="name"
-                   placeholder="Full Name"
-                   required>
+            <label for="name">Full Name</label>
+            <input
+                type="text"
+                id="name"
+                name="name"
+                placeholder="Enter your full name"
+                minlength="2"
+                maxlength="100"
+                required
+            >
 
-            <input type="email"
-                   name="email"
-                   placeholder="Email Address"
-                   required>
+            <label for="email">Email Address</label>
+            <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="Enter your email"
+                required
+            >
 
-            <input type="tel"
-                   name="phone"
-                   placeholder="Phone Number"
-                   required>
+            <label for="phone">Phone Number</label>
+            <input
+                type="tel"
+                id="phone"
+                name="phone"
+                placeholder="10-digit mobile number"
+                pattern="[0-9]{10}"
+                maxlength="10"
+                required
+            >
 
-            <input type="password"
-                   name="password"
-                   placeholder="Password"
-                   required>
+            <label for="password">Password</label>
+            <input
+                type="password"
+                id="password"
+                name="password"
+                placeholder="Create a password"
+                minlength="8"
+                required
+            >
 
-            <input type="password"
-                   name="confirmPassword"
-                   placeholder="Confirm Password"
-                   required>
+            <label for="confirmPassword">Confirm Password</label>
+            <input
+                type="password"
+                id="confirmPassword"
+                name="confirmPassword"
+                placeholder="Re-enter your password"
+                minlength="8"
+                required
+            >
 
-            <select name="skills" required>
-                <option value="">Select Your Interest</option>
+            <label for="skills">Area of Interest</label>
+            <select id="skills" name="skills" required>
+                <option value="">Select your area of interest</option>
                 <option value="Teaching">Teaching</option>
                 <option value="Healthcare">Healthcare</option>
                 <option value="Entertainment">Entertainment</option>
@@ -60,16 +92,17 @@
                 <option value="General Volunteering">General Volunteering</option>
             </select>
 
-            <p class="form-message"></p>
+            <p class="form-message" role="alert" aria-live="polite"></p>
 
             <button type="submit">Register Now</button>
 
         </form>
-    </main>
+    </section>
+</main>
 
-    <footer>
-        <p>© 2026 ElderCare Connect</p>
-    </footer>
+<footer>
+    <p>&copy; 2026 ElderCare Connect</p>
+</footer>
 
 </body>
 </html>

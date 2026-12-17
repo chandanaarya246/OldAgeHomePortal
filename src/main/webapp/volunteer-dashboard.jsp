@@ -142,7 +142,6 @@
 
     <nav class="nav-buttons">
         <a href="<%= context %>/index.html">Home</a>
-
         <a href="<%= context %>/volunteerLogout"
            class="logout-btn">Logout</a>
     </nav>
@@ -166,25 +165,19 @@
 
         <div class="dashboard-card">
             <h3>Explore Old Age Homes</h3>
-            <p>
-                Discover homes and learn about their activities.
-            </p>
+            <p>Discover homes and learn about their activities.</p>
             <a href="<%= context %>/homes">Explore Homes</a>
         </div>
 
         <div class="dashboard-card">
             <h3>Book a Visit</h3>
-            <p>
-                Choose a home and request a volunteer visit.
-            </p>
+            <p>Choose a home and request a volunteer visit.</p>
             <a href="<%= context %>/visit-request.html">Book Now</a>
         </div>
 
         <div class="dashboard-card">
             <h3>My Visit Requests</h3>
-            <p>
-                View the status of your submitted requests.
-            </p>
+            <p>View the status of your submitted requests.</p>
             <a href="<%= context %>/myRequests">View Requests</a>
         </div>
 
