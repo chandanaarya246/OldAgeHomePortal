@@ -1,10 +1,10 @@
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Volunteer Visit Request</title>
+    <title>Visit Request | Old-Age Home Portal</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -15,41 +15,70 @@
 </header>
 
 <nav>
+    <a href="index.html">Home</a>
     <a href="homes">Available Homes</a>
     <a href="myRequests">My Requests</a>
 </nav>
 
-<div class="container">
+<main>
+    <div class="container">
 
-    <h2>Submit a Visit Request</h2>
-    <p>Fill in the details below to request a volunteer visit.</p>
+        <h2>Submit a Visit Request</h2>
+        <p>Fill in the details below to request a volunteer visit.</p>
 
-    <form action="submitRequest" method="post">
+        <form action="submitRequest" method="post" data-validate="visit">
 
-        <label>Old-Age Home ID</label>
-        <input type="number" name="homeId"
-               placeholder="Enter home ID" min="1" required>
+            <label for="homeId">Old-Age Home ID</label>
+            <input
+                type="number"
+                id="homeId"
+                name="homeId"
+                placeholder="Enter the home ID shown in the homes list"
+                min="1"
+                required
+            >
 
-        <label>Visit Date</label>
-        <input type="date" name="visitDate" required>
+            <label for="visitDate">Visit Date</label>
+            <input
+                type="date"
+                id="visitDate"
+                name="visitDate"
+                required
+            >
 
-        <label>Visit Time</label>
-        <input type="time" name="visitTime" required>
+            <label for="visitTime">Visit Time</label>
+            <input
+                type="time"
+                id="visitTime"
+                name="visitTime"
+                required
+            >
 
-        <label>Activity</label>
-        <textarea name="activity" rows="4"
-                  placeholder="Describe the activity you plan to do"
-                  required></textarea>
+            <label for="activity">Planned Activity</label>
+            <textarea
+                id="activity"
+                name="activity"
+                rows="4"
+                minlength="5"
+                maxlength="1000"
+                placeholder="Describe the activity you plan to do"
+                required
+            ></textarea>
 
-        <button type="submit">Submit Request</button>
+            <p class="form-message" role="alert" aria-live="polite"></p>
 
-    </form>
+            <button type="submit">Submit Visit Request</button>
 
-</div>
+        </form>
+
+    </div>
+</main>
 
 <footer>
-    <p>Old-Age Home Volunteer Coordination Portal</p>
+    <p>&copy; 2026 Old-Age Home Volunteer Coordination Portal</p>
 </footer>
+
+<script src="js/script.js"></script>
 
 </body>
 </html>

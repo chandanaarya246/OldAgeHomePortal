@@ -28,6 +28,7 @@ public class RegisterServlet extends HttpServlet {
                           throws ServletException, IOException {
 
         request.setCharacterEncoding("UTF-8");
+        response.setContentType("text/html;charset=UTF-8");
 
         String name = request.getParameter("name");
         String email = request.getParameter("email");
@@ -35,21 +36,70 @@ public class RegisterServlet extends HttpServlet {
         String password = request.getParameter("password");
         String skills = request.getParameter("skills");
 
-        Volunteer volunteer = new Volunteer(
-            0, name, email, phone, password, skills
+        // Diagnostic: never print the actual password.
+        System.out.println(
+            "Registration diagnostic - password parameter received: "
+            + (password != null && !password.isBlank())
         );
 
-        boolean registered = volunteerDAO.registerVolunteer(volunteer);
+        // Validate required fields before calling the DAO.
+        if (name == null || name.isBlank()
+                || email == null || email.isBlank()
+                || phone == null || phone.isBlank()
+                || password == null || password.isBlank()
+                || skills == null || skills.isBlank()) {
 
-        response.setContentType("text/html;charset=UTF-8");
-
-        if (registered) {
+            response.setStatus(HttpServletResponse.SC_BAD_REQUEST);
             response.getWriter().println(
-                "<h2>Registration successful!</h2>"
+                "<h2>Registration failed</h2>"
+                + "<p>One or more required fields are missing. "
+                + "Please check the registration form.</p>"
+                + "<a href='register.html'>Go back</a>"
             );
-        } else {
+            return;
+        }
+
+        try {
+            Volunteer volunteer = new Volunteer(
+                0, name.trim(), email.trim(), phone.trim(),
+                password, skills.trim()
+            );
+
+            boolean registered =
+                volunteerDAO.registerVolunteer(volunteer);
+
+            if (registered) {
+                response.getWriter().println(
+                    "<h2>Registration successful!</h2>"
+                    + "<p>Your volunteer account has been created.</p>"
+                    + "<a href='login.html'>Login here</a>"
+                );
+            } else {
+                response.setStatus(
+                    HttpServletResponse.SC_INTERNAL_SERVER_ERROR
+                );
+                response.getWriter().println(
+                    "<h2>Registration failed</h2>"
+                    + "<p>The account could not be created. "
+                    + "Please check your details or try again.</p>"
+                    + "<a href='register.html'>Try again</a>"
+                );
+            }
+
+        } catch (Exception e) {
+            // Log the exception, never log the password.
+            getServletContext().log(
+                "Error while registering volunteer", e
+            );
+
+            response.setStatus(
+                HttpServletResponse.SC_INTERNAL_SERVER_ERROR
+            );
+
             response.getWriter().println(
-                "<h2>Registration failed. Please try again.</h2>"
+                "<h2>Registration failed</h2>"
+                + "<p>A server error occurred. Please try again later.</p>"
+                + "<a href='register.html'>Go back</a>"
             );
         }
     }

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - ElderCare Connect</title>
+
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="logo">ElderCare Connect</div>
+
+        <div class="admin-header">
+            <span>Admin Dashboard</span>
+            <a href="adminLogout" class="logout-btn">Logout</a>
+        </div>
+    </header>
+
+    <main class="dashboard-container">
+
+        <section class="dashboard-header">
+            <h1>Admin Dashboard</h1>
+            <p>Manage volunteers and visit requests.</p>
+        </section>
+
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <h3>Total Volunteers</h3>
+                <p id="totalVolunteers">0</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Total Homes</h3>
+                <p id="totalHomes">0</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Pending Requests</h3>
+                <p id="pendingRequests">0</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Approved Requests</h3>
+                <p id="approvedRequests">0</p>
+            </div>
+
+        </section>
+
+        <section class="requests-section">
+
+            <h2>Visit Requests</h2>
+
+            <div class="filter-section">
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Search requests..."
+                >
+
+                <select id="statusFilter">
+                    <option value="all">All Requests</option>
+                    <option value="Pending">Pending</option>
+                    <option value="Approved">Approved</option>
+                    <option value="Rejected">Rejected</option>
+                </select>
+            </div>
+
+            <div id="successMessage"></div>
+            <div id="errorMessage"></div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Request ID</th>
+                            <th>Volunteer Name</th>
+                            <th>Email</th>
+                            <th>Home Name</th>
+                            <th>Visit Date</th>
+                            <th>Activity</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="requestTableBody">
+                        <!-- Requests are displayed by admin.js -->
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="js/admin.js"></script>
+
+</body>
+</html>

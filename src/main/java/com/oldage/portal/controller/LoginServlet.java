@@ -33,27 +33,60 @@ public class LoginServlet extends HttpServlet {
         String email = request.getParameter("email");
         String password = request.getParameter("password");
 
-        Volunteer volunteer =
-                volunteerDAO.loginVolunteer(email, password);
+        if (email == null || email.isBlank()
+                || password == null || password.isBlank()) {
 
-        response.setContentType("text/html;charset=UTF-8");
+            response.sendRedirect(
+                request.getContextPath() + "/login.html"
+            );
+            return;
+        }
 
-        if (volunteer != null) {
+        try {
+            Volunteer volunteer =
+                volunteerDAO.loginVolunteer(email.trim(), password);
 
-            HttpSession session = request.getSession();
-            session.setAttribute("volunteer", volunteer);
+            if (volunteer != null) {
 
-            response.getWriter().println(
-                "<h2>Login successful! Welcome, "
-                + volunteer.getName() + "</h2>"
+                HttpSession oldSession =
+                    request.getSession(false);
+
+                if (oldSession != null) {
+                    oldSession.invalidate();
+                }
+
+                HttpSession session =
+                    request.getSession(true);
+
+                session.setAttribute("volunteer", volunteer);
+
+                session.setMaxInactiveInterval(30 * 60);
+
+                response.sendRedirect(
+                    request.getContextPath()
+                    + "/volunteer-dashboard.jsp"
+                );
+
+            } else {
+
+                response.setContentType("text/html;charset=UTF-8");
+
+                response.getWriter().println(
+                    "<h2>Invalid email or password.</h2>"
+                    + "<a href='login.html'>Try again</a>"
+                );
+            }
+
+        } catch (Exception e) {
+
+            getServletContext().log(
+                "Volunteer login error", e
             );
 
-        } else {
-
-            response.getWriter().println(
-                "<h2>Invalid email or password.</h2>"
+            response.sendError(
+                HttpServletResponse.SC_INTERNAL_SERVER_ERROR,
+                "Unable to process login."
             );
         }
     }
 }
-
